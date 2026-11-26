@@ -14,7 +14,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 
 @Configuration
@@ -23,6 +23,8 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityFilterConfg {
 
     private final MyUserDetailService userDetailsService;
+
+    private final jwtFilter jwtFilter;
 
     @Bean
     public SecurityFilterChain springSecurityFilter(HttpSecurity http) throws Exception {
@@ -34,7 +36,7 @@ public class SecurityFilterConfg {
                         .requestMatchers("/api/user/register","/api/user/login").permitAll()
                         .anyRequest().authenticated())
                .httpBasic(Customizer.withDefaults())
-                //.formLogin(Customizer.withDefaults())
+                .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();
 
     }

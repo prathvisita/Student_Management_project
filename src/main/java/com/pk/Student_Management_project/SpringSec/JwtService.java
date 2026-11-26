@@ -4,6 +4,7 @@ import com.pk.Student_Management_project.User.UserRequestDto;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.KeyGenerator;
@@ -28,6 +29,11 @@ public class JwtService {
             throw new RuntimeException(e);
         }
     }
+
+    public static String extract(String token) {
+        return "";
+    }
+
     public String getToken(UserRequestDto userRequestDto) {
 
         Map<String,Object> claims = new HashMap<>();
@@ -45,5 +51,9 @@ public class JwtService {
     private SecretKey getKey() {
         byte[] keyBytes= Decoders.BASE64.decode(secretKey);
         return Keys.hmacShaKeyFor(keyBytes);
+    }
+
+    public boolean validate(UserDetails userDetailsr, String token) {
+        return true;
     }
 }
